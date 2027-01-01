@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GO.Land — איפה הגולנים נפגשים | קצרין</title>
+<meta name="description" content="GO.Land – באולינג, זירת VR, לייזר טאג, מטבח גלאט כשר וימי הולדת בקניון דלק, קצרין. נפתח קיץ 2028.">
+<meta name="theme-color" content="#F3EADB">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2333261C'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23E85D26'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='20' fill='%23F3EADB'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i="skip">דלגו לתוכן</a>
+
+<!-- Global scroll progress indicator (FG micro-UI) -->
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="prog-fill"></div></div>
+
+<!-- Safe-area-aware floating header bar -->
+<header class="bar" id="topbar">
+  <a class="pill brand" href="#home" aria-label="GO.Land">
+    <i class="brand-dot" aria-hidden="true"></i>
+    <bdi dir="ltr">GO.Land</bdi>
+  </a>
+
+  <nav class="desk-nav pill" aria-label="Primary navigation">
+    <a href="#bw" data-i="navBowling"></a>
+    <a href="#vr" data-i="navVr"></a>
+    <a href="#lz" data-i="navLaser"></a>
+    <a href="#pt" data-i="navParties"></a>
+    <a href="#fd" data-i="navFood"></a>
+    <a href="#prices" data-i="navPrices"></a>
+  </nav>
+
+  <div class="bar-actions">
+    <button class="pill lang-btn" id="lang" type="button" aria-label="Switch language">EN</button>
+    <a class="pill cta" href="#join" id="bar-cta">
+      <span class="cta-full" data-i="book"></span>
+      <span class="cta-short" data-i="bookShort"></span>
+    </a>
+    <button class="pill menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Slide-over navigation drawer (all Main + Secondary brief pages) -->
+<div class="drawer-backdrop" id="drawer-bg" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Site navigation" hidden>
+  <div class="drawer-head">
+    <span class="brand-drawer"><i class="brand-dot" aria-hidden="true"></i><bdi dir="ltr">GO.Land</bdi></span>
+    <button class="pill menu-btn" id="menu-close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-group">
+    <p class="drawer-label" data-i="navGroupMain"></p>
+    <a href="#home" data-i="navHome"></a>
+    <a href="#bw" data-i="navBowling"></a>
+    <a href="#vr" data-i="navVr"></a>
+    <a href="#lz" data-i="navLaser"></a>
+    <a href="#pt" data-i="navParties"></a>
+    <a href="#packages" data-i="navGroups"></a>
+    <a href="#fd" data-i="navFood"></a>
+    <a href="#prices" data-i="navPrices"></a>
+    <a href="#join" data-i="navContact"></a>
+  </div>
+  <div class="drawer-group drawer-secondary">
+    <p class="drawer-label" data-i="navGroupMore"></p>
+    <a href="#wd" data-i="navAbout"></a>
+    <a href="#pkg-soldiers" data-i="navSoldiers"></a>
+    <a href="#pkg-camps" data-i="navCamps"></a>
+    <button type="button" class="drawer-link-btn" id="drawer-a11y" data-i="navA11y"></button>
+  </div>
+</aside>
+
+<main id="main">
+  <!-- SCENE 1: HERO (Explosive GO.Land scatter + Golan horizon vignette + 3-plane parallax) -->
+  <section class="hero" id="home" data-bg="#F3EADB" data-fg="#33261C">
+    <div class="pin">
+      <!-- BG Plane: oversized watermark + layered Golan horizon hills -->
+      <div class="bg-watermark" id="hero-wm" aria-hidden="true">KATZRIN · GOLAN</div>
+      <div class="hero-horizon" id="hero-horizon" aria-hidden="true">
+        <div class="hero-photo-arch">
+          <picture>
+            <source srcset="./images/golan-golden-hour.webp" type="image/webp">
+            <img src="./images/golan-golden-hour.jpg" width="1400" height="787" alt="" decoding="async">
+          </picture>
+        </div>
+        <svg class="hills-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0,165 Q210,110 420,148 T920,122 T1440,150 L1440,220 L0,220 Z" fill="#EADFCB" fill-opacity="0.72"/>
+          <path d="M0,190 Q280,140 580,175 T1120,152 T1440,180 L1440,220 L0,220 Z" fill="#E3D4BA" fill-opacity="0.9"/>
+        </svg>
+      </div>
+
+      <!-- Editable opening announcement banner -->
+      <a class="hero-banner" id="open-banner" href="#join">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="open-banner-text"></span>
+      </a>
+
+      <!-- MID Plane: explosive GO.Land letters + script tagline -->
+      <div class="hero-mid" id="hero-mid">
+        <h1 id="letters" aria-label="GO.Land" dir="ltr"></h1>
+        <p class="hero-tag script-accent" data-i="tag"></p>
+        <p class="hero-sub" data-i="sub"></p>
+        <p class="hero-intro" data-i="heroIntro"></p>
+      </div>
+
+      <!-- FG Plane: floating action pills gliding ahead -->
+      <div class="hero-fg" id="hero-fg">
+        <a class="btn-primary" href="#join" data-tab-jump="date" data-i="ctaParty"></a>
+        <a class="btn-ghost" href="#packages" data-i="ctaEvent"></a>
+        <a class="btn-ghost" href="#prices" data-i="ctaPrices"></a>
+      </div>
+
+      <div id="hint" class="scroll-hint">
+        <span data-i="hint"></span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: 5-CARD STICKY ACTIVITY DECK (with real framed lodge photos) -->
+  <section class="stack deck-section" id="deck" data-bg="#2B2E31" data-fg="#F5F4F1">
+    <div class="stack-head">
+      <div class="sprig-row">
+        <svg class="sprig" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12C14 10 26 8 46 4" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 10c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5z" fill="currentColor"/></svg>
+        <span class="eyebrow" data-i="leadSub"></span>
+      </div>
+      <h2 data-i="lead"></h2>
+    </div>
+
+    <a class="card p1" style="--i:0" href="#bw">
+      <div class="card-top"><h3 data-i="t1"></h3><span class="card-idx" dir="ltr">01</span></div>
+      <div class="card-body-grid">
+        <div class="photo-frame card-photo">
+          <picture>
+            <source srcset="./images/bowling-lanes-lodge.webp" type="image/webp">
+            <img src="./images/bowling-lanes-lodge.jpg" width="1400" height="781" alt="Warm wooden bowling lanes inside GO.Land lodge" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="card-copy">
+          <p data-i="d1"></p>
+          <div class="card-meta"><b dir="auto" data-i="m1"></b><span class="card-go" data-i="cardGo"></span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card p2" style="--i:1" href="#vr">
+      <div class="card-top"><h3 data-i="t2"></h3><span class="card-idx" dir="ltr">02</span></div>
+      <div class="card-body-grid">
+        <div class="photo-frame card-photo photo-vr-rim">
+          <picture>
+            <source srcset="./images/vr-arena-lodge.webp" type="image/webp">
+            <img src="./images/vr-arena-lodge.jpg" width="1400" height="781" alt="GO.Land VR Arena framed in warm wood lodge" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="card-copy">
+          <p data-i="d2"></p>
+          <div class="card-meta"><b dir="auto" data-i="m2"></b><span class="card-go" data-i="cardGo"></span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card p3" style="--i:2" href="#lz">
+      <div class="card-top"><h3 data-i="t3"></h3><span class="card-idx" dir="ltr">03</span></div>
+      <div class="card-body-grid">
+        <div class="photo-frame card-photo">
+          <picture>
+            <source srcset="./images/laser-tag-western.webp" type="image/webp">
+            <img src="./images/laser-tag-western.jpg" width="1400" height="781" alt="Two-level western themed laser tag arena" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="card-copy">
+          <p data-i="d3"></p>
+          <div class="card-meta"><b dir="auto" data-i="m3"></b><span class="card-go" data-i="cardGo"></span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card p4" style="--i:3" href="#fd">
+      <div class="card-top"><h3 data-i="t4"></h3><span class="card-idx" dir="ltr">04</span></div>
+      <div class="card-body-grid">
+        <div class="photo-frame card-photo">
+          <picture>
+            <source srcset="./images/kosher-burger-fries.webp" type="image/webp">
+            <img src="./images/kosher-burger-fries.jpg" width="1400" height="787" alt="Glatt kosher hamburger, fries, onion rings and hot dog" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="card-copy">
+          <p data-i="d4"></p>
+          <div class="card-meta"><b dir="auto" data-i="m4"></b><span class="card-go" data-i="cardGo"></span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="card p5" style="--i:4" href="#pt">
+      <div class="card-top"><h3 data-i="t5"></h3><span class="card-idx" dir="ltr">05</span></div>
+      <div class="card-body-grid">
+        <div class="photo-frame card-photo">
+          <picture>
+            <source srcset="./images/party-loft-mezzanine.webp" type="image/webp">
+            <img src="./images/party-loft-mezzanine.jpg" width="1400" height="781" alt="Birthday party loft mezzanine overlooking bowling lanes" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="card-copy">
+          <p data-i="d5"></p>
+          <div class="card-meta"><b dir="auto" data-i="m5"></b><span class="card-go" data-i="cardGo"></span></div>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- SCENE 3: BOWLING (3-plane parallax + rolling ball + 10 exploding pins + STRIKE slam + lodge photo) -->
+  <section class="sc bw-sc" id="bw" data-bg="#2B2E31" data-fg="#F5F4F1">
+    <div class="pin sc-pin">
+      <div class="bg-watermark dark-wm" id="bw-wm" aria-hidden="true">10 LANES</div>
+      <div class="bw-glow" id="bw-glow" aria-hidden="true"></div>
+
+      <div class="sc-head" id="bw-head">
+        <span class="eyebrow" data-i="bwEyebrow"></span>
+        <h2 data-i="bwT"></h2>
+        <p data-i="bwD"></p>
+        <div class="price-plaque-inline" data-i="bwM"></div>
+      </div>
+
+      <div class="bw-stage">
+        <!-- MID Plane: framed real venue photo -->
+        <figure class="photo-frame bw-photo" id="bw-photo">
+          <picture>
+            <source srcset="./images/bowling-lanes-lodge.webp" type="image/webp">
+            <img src="./images/bowling-lanes-lodge.jpg" width="1400" height="781" alt="Bowling lanes with reclaimed timber columns and Golan view" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+
+        <!-- MID Plane: perspective timber lane, 10 pins, rolling ball, STRIKE slam -->
+        <div class="lane-wrap" id="bw-lane-wrap">
+          <div class="lane">
+            <div class="lane-planks" aria-hidden="true"></div>
+            <div class="lane-arrows" aria-hidden="true"></div>
+          </div>
+          <div class="pins" id="pins" aria-hidden="true"></div>
+          <div class="ball" id="ball" aria-hidden="true"><i class="ball-holes"></i></div>
+          <div class="strike brushstroke-label" id="strike" data-i="bwS"></div>
+        </div>
+
+        <!-- FG Plane: deal pills gliding ahead -->
+        <div class="bw-deals" id="bw-deals">
+          <div class="deal-pill"><strong data-i="bwP1"></strong><span data-i="bwP1Sub"></span></div>
+          <div class="deal-pill"><strong data-i="bwP2"></strong><span data-i="bwP2Sub"></span></div>
+          <div class="deal-pill"><strong data-i="bwP3"></strong><span data-i="bwP3Sub"></span></div>
+          <div class="deal-pill"><strong data-i="bwP4"></strong><span data-i="bwP4Sub"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: NEW DEDICATED VR ARENA (warm lodge base + framed neon blue/purple accent rim + portal rings) -->
+  <section class="sc vr-sc" id="vr" data-bg="#231F2C" data-fg="#F5F4F1">
+    <div class="pin sc-pin">
+      <div class="bg-watermark vr-wm" id="vr-wm" aria-hidden="true">VR ARENA</div>
+      <!-- BG Plane: expanding concentric portal rings -->
+      <div class="vr-portals" id="vr-portals" aria-hidden="true">
+        <span class="portal-ring r1"></span>
+        <span class="portal-ring r2"></span>
+        <span class="portal-ring r3"></span>
+        <span class="portal-ring r4"></span>
+      </div>
+
+      <div class="sc-head vr-head" id="vr-head">
+        <span class="eyebrow vr-eyebrow" data-i="vrEyebrow"></span>
+        <h2 data-i="vrT"></h2>
+        <p class="script-callout" data-i="vrSub"></p>
+        <p data-i="vrD"></p>
+      </div>
+
+      <div class="vr-stage">
+        <!-- MID Plane: warm wood & brass medallion framing VR neon accent rim -->
+        <div class="vr-medallion" id="vr-medallion">
+          <div class="vr-photo-inner photo-frame photo-vr-rim">
+            <picture>
+              <source srcset="./images/vr-arena-lodge.webp" type="image/webp">
+              <img src="./images/vr-arena-lodge.jpg" width="1400" height="781" alt="GO.Land VR Arena inside warm wooden lodge" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+
+        <!-- FG Plane: stats, mission chips & CTAs -->
+        <div class="vr-fg" id="vr-fg">
+          <div class="vr-stats">
+            <div><b dir="ltr">6</b><span data-i="vrS1"></span></div>
+            <div><b dir="ltr">15</b><span data-i="vrS2"></span></div>
+            <div><b dir="ltr">8–99</b><span data-i="vrS3"></span></div>
+          </div>
+          <div class="vr-chips">
+            <span class="chip vr-chip" data-i="vrC1"></span>
+            <span class="chip vr-chip" data-i="vrC2"></span>
+            <span class="chip vr-chip" data-i="vrC3"></span>
+          </div>
+          <div class="price-plaque-inline vr-price" data-i="vrM"></div>
+          <div class="vr-ctas">
+            <a class="btn-primary" href="#join" data-tab-jump="date" data-i="vrCta1"></a>
+            <a class="btn-ghost-dark" href="#packages" data-i="vrCta2"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: LASER TAG (8+ sweeping beams + all 3 real arena photos + tabular counters) -->
+  <section class="sc lz-sc" id="lz" data-bg="#33261C" data-fg="#F5F4F1">
+    <div class="pin sc-pin">
+      <div class="bg-watermark dark-wm" id="lz-wm" aria-hidden="true">LASER TAG</div>
+      <div class="beams" id="beams" aria-hidden="true"></div>
+
+      <div class="sc-head" id="lz-head">
+        <span class="eyebrow" data-i="lzEyebrow"></span>
+        <h2 data-i="lzT"></h2>
+        <p data-i="lzD"></p>
+        <div class="price-plaque-inline" data-i="lzM"></div>
+      </div>
+
+      <div class="lz-stage">
+        <!-- MID Plane: layered framed triptych of all 3 real Laser Tag photos -->
+        <div class="lz-gallery" id="lz-gallery">
+          <figure class="photo-frame lz-card lz-main" id="lz-p1">
+            <picture>
+              <source srcset="./images/laser-tag-western.webp" type="image/webp">
+              <img src="./images/laser-tag-western.jpg" width="1400" height="781" alt="Western themed two-level laser tag street" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="photo-frame lz-card lz-sub-a" id="lz-p2">
+            <picture>
+              <source srcset="./images/laser-tag-entrance.webp" type="image/webp">
+              <img src="./images/laser-tag-entrance.jpg" width="1400" height="781" alt="Timber and basalt stone laser tag entrance" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="photo-frame lz-card lz-sub-b" id="lz-p3">
+            <picture>
+              <source srcset="./images/laser-tag-mezzanine.webp" type="image/webp">
+              <img src="./images/laser-tag-mezzanine.jpg" width="1400" height="781" alt="Laser tag mezzanine balcony overlooking bowling lanes" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+
+        <!-- FG Plane: tabular counters + game mode chips -->
+        <div class="lz-fg" id="lz-fg">
+          <div class="stats">
+            <div><b id="n1" dir="ltr">0</b><span data-i="lzA"></span></div>
+            <div><b id="n2" dir="ltr">0</b><span data-i="lzB"></span></div>
+            <div><b id="n3" dir="ltr">0+</b><span data-i="lzC"></span></div>
+          </div>
+          <div class="lz-modes">
+            <span class="mode-pill" data-i="lzG1"></span>
+            <span class="mode-pill" data-i="lzG2"></span>
+            <span class="mode-pill" data-i="lzG3"></span>
+            <span class="mode-pill" data-i="lzG4"></span>
+            <span class="mode-pill" data-i="lzG5"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: PARTIES (64 confetti burst + rising balloons + party loft photo + chips) -->
+  <section class="sc pt-sc" id="pt" data-bg="#B93F12" data-fg="#FFFFFF">
+    <div class="pin sc-pin">
+      <div class="bg-watermark pt-wm" id="pt-wm" aria-hidden="true">PARTY LOFT</div>
+      <div id="bls" class="bls-layer" aria-hidden="true"></div>
+      <div class="cfs" id="cfs" aria-hidden="true"></div>
+
+      <div class="pt-stage">
+        <figure class="photo-frame pt-photo" id="pt-photo">
+          <picture>
+            <source srcset="./images/party-loft-mezzanine.webp" type="image/webp">
+            <img src="./images/party-loft-mezzanine.jpg" width="1400" height="781" alt="Kids celebrating birthday in wooden loft overlooking bowling lanes" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+
+        <div class="ptt" id="ptt">
+          <span class="eyebrow pt-eyebrow" data-i="ptEyebrow"></span>
+          <h2 data-i="ptT"></h2>
+          <p data-i="ptD"></p>
+        </div>
+
+        <div class="chips" id="pt-chips">
+          <span class="chip" data-i="pt1"></span>
+          <span class="chip" data-i="pt2"></span>
+          <span class="chip" data-i="pt3"></span>
+          <span class="chip" data-i="pt4"></span>
+          <a class="chip chip-cta" href="#join" data-tab-jump="date" data-i="ptCta"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 7: FOOD & BAR (all 10 brief menu items + filling bubbly glass + kosher burger photo) -->
+  <section class="sc fd-sc" id="fd" data-bg="#EADFCB" data-fg="#33261C">
+    <div class="pin sc-pin">
+      <div class="bg-watermark light-wm" id="fd-wm" aria-hidden="true">GLATT KOSHER</div>
+
+      <div class="sc-head fd-head" id="fd-head">
+        <div class="sprig-row">
+          <svg class="sprig olive" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12C14 10 26 8 46 4" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 10c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5z" fill="currentColor"/></svg>
+          <span class="eyebrow kosher-badge" data-i="fdBadge"></span>
+        </div>
+        <h2 data-i="fdT"></h2>
+        <p data-i="fdD"></p>
+      </div>
+
+      <div class="fbody">
+        <!-- Menu populated dynamically from config.js so owner edits in one place -->
+        <div class="menu-board" id="menu-board">
+          <div class="menu" id="food-menu"></div>
+        </div>
+
+        <!-- Visual column: framed kosher platter + animated filling glass with foam & bubbles -->
+        <div class="food-visuals" id="food-visuals">
+          <figure class="photo-frame fd-photo" id="fd-photo">
+            <picture>
+              <source srcset="./images/kosher-burger-fries.webp" type="image/webp">
+              <img src="./images/kosher-burger-fries.jpg" width="1400" height="787" alt="Strictly dairy-free Glatt kosher burger, fries, onion rings, hot dog and amber beers" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+
+          <div class="gw" id="glass-wrap">
+            <div class="glass" aria-hidden="true">
+              <div class="liq" id="liq">
+                <i class="bubble b1"></i>
+                <i class="bubble b2"></i>
+                <i class="bubble b3"></i>
+                <i class="bubble b4"></i>
+                <i class="bubble b5"></i>
+              </div>
+              <div class="glass-shine"></div>
+            </div>
+            <div class="glass-cap">
+              <strong data-i="fg"></strong>
+              <strong class="fg-price" dir="ltr" data-i="fgPrice"></strong>
+              <span data-i="fgLabel"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 8: STACKED PACKAGES DECK (All 5: Birthday, Bar/Bat Mitzvah, Teams, Soldiers & IDF, Camps!) -->
+  <section class="stack pkg-section" id="packages" data-bg="#F3EADB" data-fg="#33261C">
+    <div class="stack-head">
+      <div class="sprig-row">
+        <svg class="sprig olive" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12C14 10 26 8 46 4" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 10c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5z" fill="currentColor"/></svg>
+        <span class="eyebrow" data-i="shSub"></span>
+      </div>
+      <h2 data-i="sh"></h2>
+    </div>
+
+    <div class="card pkg-card c0" style="--i:0" id="pkg-birthday">
+      <div class="card-top"><h3 data-i="s1"></h3><span class="card-idx" dir="ltr">01</span></div>
+      <p data-i="sd1"></p>
+      <div class="card-meta"><b dir="auto" data-i="sm1"></b><a class="pkg-cta" href="#join" data-tab-jump="date" data-i="ptCta"></a></div>
+    </div>
+
+    <div class="card pkg-card c1" style="--i:1" id="pkg-mitzvah">
+      <div class="card-top"><h3 data-i="s2"></h3><span class="card-idx" dir="ltr">02</span></div>
+      <p data-i="sd2"></p>
+      <div class="card-meta"><b dir="auto" data-i="sm2"></b><a class="pkg-cta" href="#join" data-tab-jump="date" data-i="ptCta"></a></div>
+    </div>
+
+    <div class="card pkg-card c2" style="--i:2" id="pkg-teams">
+      <div class="card-top"><h3 data-i="s3"></h3><span class="card-idx" dir="ltr">03</span></div>
+      <p data-i="sd3"></p>
+      <div class="card-meta"><b dir="auto" data-i="sm3"></b><a class="pkg-cta" href="#join" data-tab-jump="date" data-i="ctaEvent"></a></div>
+    </div>
+
+    <div class="card pkg-card c3" style="--i:3" id="pkg-soldiers">
+      <div class="card-top"><h3 data-i="s4"></h3><span class="card-idx" dir="ltr">04</span></div>
+      <p data-i="sd4"></p>
+      <div class="card-meta"><b dir="auto" data-i="sm4"></b><a class="pkg-cta" href="#join" data-tab-jump="date" data-i="ptCta"></a></div>
+    </div>
+
+    <div class="card pkg-card c4" style="--i:4" id="pkg-camps">
+      <div class="card-top"><h3 data-i="s5"></h3><span class="card-idx" dir="ltr">05</span></div>
+      <p data-i="sd5"></p>
+      <div class="card-meta"><b dir="auto" data-i="sm5"></b><a class="pkg-cta" href="#join" data-tab-jump="date" data-i="ctaEvent"></a></div>
+    </div>
+  </section>
+
+  <!-- SCENE 9: NEW CIRCULAR CLIP-PATH REVEAL (#rv / #over wired!) -->
+  <section class="rv" id="rv" data-bg="#EADFCB" data-fg="#33261C">
+    <div class="pin">
+      <div class="base">
+        <div class="rv-inner">
+          <svg class="sprig olive rv-sprig" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12C14 10 26 8 46 4" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 10c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5z" fill="currentColor"/></svg>
+          <h2 data-i="rv1"></h2>
+          <p class="script-callout dark-script" data-i="tag"></p>
+        </div>
+      </div>
+
+      <div class="over" id="over">
+        <div class="rv-sunset-bg" aria-hidden="true">
+          <picture>
+            <source srcset="./images/golan-golden-hour.webp" type="image/webp">
+            <img src="./images/golan-golden-hour.jpg" width="1400" height="787" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="rv-vignette"></div>
+        </div>
+        <div class="rv-inner rv-over-inner">
+          <span class="rv-pill" data-i="rvSub"></span>
+          <h2 data-i="rv2"></h2>
+          <a class="btn-primary rv-btn" href="#join" data-i="fs"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 10: NEW WORD-BY-WORD SCROLL STORY (#wd / #words wired!) -->
+  <section class="wd" id="wd" data-bg="#33261C" data-fg="#F5F4F1">
+    <div class="pin wd-pin">
+      <div class="bg-watermark dark-wm" id="wd-wm" aria-hidden="true">ABOUT US</div>
+
+      <div class="wd-grid">
+        <div class="wd-copy">
+          <div class="sprig-row">
+            <svg class="sprig" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 12C14 10 26 8 46 4" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 10c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5zm12-2c-2-5 3-7 7-5-1 4-4 5-7 5z" fill="currentColor"/></svg>
+            <span class="eyebrow" data-i="wdEyebrow"></span>
+          </div>
+          <p id="words" class="story-words"></p>
+          <div class="wd-tags" id="wd-tags">
+            <span class="wd-tag" data-i="wdTag1"></span>
+            <span class="wd-tag" data-i="wdTag2"></span>
+            <span class="wd-tag" data-i="wdTag3"></span>
+          </div>
+        </div>
+
+        <figure class="photo-frame wd-photo" id="wd-photo">
+          <picture>
+            <source srcset="./images/golan-community-gather.webp" type="image/webp">
+            <img src="./images/golan-community-gather.jpg" width="1400" height="787" alt="Multi-generational Israeli family and friends laughing at GO.Land lodge" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 11: VELOCITY-SKEWED DIRECTION-AWARE MARQUEE -->
+  <section class="mq" data-bg="#B93F12" data-fg="#F5F4F1" aria-hidden="true">
+    <div class="mqw" id="mqw">
+      <div class="mq-track" dir="ltr">
+        <div class="mq-group" id="mqt-a"></div>
+        <div class="mq-group" id="mqt-b"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 12: PRICES, HOURS, LOCATION MAP & LAUNCH / BIRTHDAY CLUB / DATE INQUIRY FORMS -->
+  <section class="info" id="prices" data-bg="#EADFCB" data-fg="#33261C">
+    <div class="info-plaques">
+      <!-- Prices Plaque (rendered from config.js) -->
+      <div class="plaque">
+        <h2 data-i="prH"></h2>
+        <div id="prices-list" class="plaque-rows"></div>
+        <p class="note" data-i="prNote"></p>
+      </div>
+
+      <!-- Opening Hours Plaque (rendered from config.js) -->
+      <div class="plaque">
+        <h2 data-i="hh"></h2>
+        <div id="hours-list" class="plaque-rows"></div>
+        <p class="note" data-i="hn"></p>
+      </div>
+    </div>
+
+    <!-- Map & Quick Mobile Actions -->
+    <div class="plaque map-card" id="location">
+      <div class="map-copy">
+        <h2 data-i="locH"></h2>
+        <p class="map-addr" data-i="locAddr"></p>
+        <p class="note" data-i="locNote"></p>
+        <div class="quick-actions">
+          <a class="qa-pill qa-primary" id="btn-waze" target="_blank" rel="noopener" data-i="btnWaze"></a>
+          <a class="qa-pill" id="btn-maps" target="_blank" rel="noopener" data-i="btnMaps"></a>
+          <a class="qa-pill" id="btn-call" data-i="btnCall"></a>
+          <a class="qa-pill qa-wa" id="btn-wa" target="_blank" rel="noopener" data-i="btnWa"></a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe id="map-iframe" title="GO.Land Delek Mall Katzrin Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <!-- Dual-Tab Join & Check-a-Date Form -->
+    <div class="joinbox" id="join">
+      <div class="join-head">
+        <h2 data-i="fh"></h2>
+        <p data-i="fp"></p>
+      </div>
+
+      <div class="form-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-btn-launch" class="form-tab is-active" aria-selected="true" aria-controls="f-launch" data-i="tabLaunch"></button>
+        <button type="button" role="tab" id="tab-btn-date" class="form-tab" aria-selected="false" aria-controls="f-date" data-i="tabDate"></button>
+      </div>
+
+      <!-- Tab 1: Launch List + Optional Birthday Club checkbox + child's birthday month (fm!) -->
+      <form id="f-launch" class="form-panel" novalidate>
+        <label><span data-i="fn"></span><input name="name" required autocomplete="name" placeholder=""></label>
+        <div class="field-err" data-err-for="name"></div>
+
+        <label><span data-i="fph"></span><input name="phone" type="tel" required autocomplete="tel" dir="ltr"></label>
+        <div class="field-err" data-err-for="phone"></div>
+
+        <label><span data-i="fe"></span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
+        <div class="field-err" data-err-for="email"></div>
+
+        <label class="check-row">
+          <input type="checkbox" name="bday_club" id="bday-club-chk">
+          <span data-i="fclub"></span>
+        </label>
+
+        <div class="month-wrap" id="month-wrap" hidden>
+          <label><span data-i="fm"></span>
+            <select name="bday_month" id="bday-month"></select>
+          </label>
+        </div>
+
+        <button class="go" type="submit" data-i="fs"></button>
+        <p class="form-hint" data-i="fHint"></p>
+      </form>
+
+      <!-- Tab 2: Check a Date / Event Inquiry -->
+      <form id="f-date" class="form-panel" novalidate hidden>
+        <label><span data-i="fn"></span><input name="name" required autocomplete="name"></label>
+        <div class="field-err" data-err-for="name"></div>
+
+        <label><span data-i="fph"></span><input name="phone" type="tel" required autocomplete="tel" dir="ltr"></label>
+        <div class="field-err" data-err-for="phone"></div>
+
+        <label><span data-i="fe"></span><input name="email" type="email" autocomplete="email" dir="ltr"></label>
+        <div class="field-err" data-err-for="email"></div>
+
+        <label><span data-i="ftype"></span><select name="event_type" id="event-type"></select></label>
+
+        <div class="two-col">
+          <label><span data-i="fdate"></span><input name="date" type="date"></label>
+          <label><span data-i="fguests"></span><input name="guests" type="number" min="1" max="500" inputmode="numeric"></label>
+        </div>
+
+        <label><span data-i="fnotes"></span><textarea name="notes" rows="2"></textarea></label>
+
+        <button class="go" type="submit" data-i="fsDate"></button>
+        <p class="form-hint" data-i="fHint"></p>
+      </form>
+
+      <!-- Accessible Animated Confirmation Card (never blindly navigates away before showing!) -->
+      <div id="form-ok" class="ok-card" role="status" aria-live="polite" hidden>
+        <h3 data-i="okTitle"></h3>
+        <p data-i="okBody"></p>
+        <pre id="ok-summary" class="ok-summary"></pre>
+        <div class="ok-actions">
+          <a id="ok-mailto" class="go ok-btn" data-i="okEmail"></a>
+          <a id="ok-wa" class="qa-pill qa-wa ok-btn" target="_blank" rel="noopener" data-i="okWa"></a>
+          <button type="button" id="ok-copy" class="qa-pill ok-btn" data-i="okCopy"></button>
+          <button type="button" id="ok-reset" class="qa-pill ok-btn" data-i="okReset"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER (Newsletter + Birthday Club + Socials + Secondary Links + Accessibility Placeholder) -->
+<footer data-bg="#2B2E31" data-fg="#F5F4F1">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <h2 data-i="ft"></h2>
+      <p class="foot-addr" data-i="addr"></p>
+      <p class="foot-contact">
+        <a id="ft-tel" dir="ltr"></a> ·
+        <a id="ft-wa" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a id="ft-mail" dir="ltr"></a>
+      </p>
+      <div class="foot-socials">
+        <span data-i="socialLabel"></span>:
+        <span id="ft-socials-list"></span>
+      </div>
+    </div>
+
+    <form class="foot-news" id="f-foot" novalidate>
+      <h3 data-i="footNewsH"></h3>
+      <p data-i="footNewsP"></p>
+      <div class="foot-news-row">
+        <input type="email" name="email" id="ft-email" required autocomplete="email" dir="ltr" aria-label="Email">
+        <button type="submit" class="foot-news-btn" data-i="footNewsBtn"></button>
+      </div>
+      <label class="foot-club-chk">
+        <input type="checkbox" name="club">
+        <span data-i="fclub"></span>
+      </label>
+      <div id="ft-news-ok" class="foot-news-ok" role="status" aria-live="polite" hidden></div>
+    </form>
+  </div>
+
+  <div class="foot-bottom">
+    <div class="foot-links">
+      <a href="#wd" data-i="navAbout"></a>
+      <a href="#pkg-soldiers" data-i="navSoldiers"></a>
+      <a href="#pkg-camps" data-i="navCamps"></a>
+      <button type="button" class="foot-link-btn" id="open-a11y" data-i="a11yBtn"></button>
+    </div>
+    <p class="a11y-placeholder">
+      <span data-i="a11yLine"></span>
+      <code id="a11y-contact-inline" dir="ltr">[ACCESSIBILITY COORDINATOR CONTACT]</code>
+    </p>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp button on every screen (safe-area aware, bottom-end mirrored for RTL/LTR) -->
+<a class="wa-fab" id="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.2 22l5.1-1.33A9.9 9.9 0 1 0 12.04 2Zm5.75 13.94c-.24.67-1.38 1.29-1.91 1.37-.49.07-1.12.1-1.8-.11a16.4 16.4 0 0 1-1.64-.61c-2.89-1.25-4.78-4.18-4.92-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.15-.29.3-.12.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.37Z"/>
+  </svg>
+</a>
+
+<!-- Accessible Accessibility Statement Dialog -->
+<dialog id="a11y-modal" class="a11y-dialog" aria-labelledby="a11y-title">
+  <div class="a11y-dialog-inner">
+    <div class="a11y-dialog-head">
+      <h2 id="a11y-title" data-i="a11yTitle"></h2>
+      <button type="button" class="pill menu-btn" id="close-a11y" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p data-i="a11yP1"></p>
+    <p data-i="a11yP2"></p>
+    <p data-i="a11yP3"></p>
+    <p><strong data-i="a11yP4"></strong></p>
+    <p class="a11y-contact-box">
+      <code id="a11y-contact-modal" dir="ltr">[ACCESSIBILITY COORDINATOR CONTACT]</code><br>
+      <a id="a11y-mail" dir="ltr"></a> · <a id="a11y-tel" dir="ltr"></a>
+    </p>
+  </div>
+</dialog>
+
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
